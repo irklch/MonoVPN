@@ -37,9 +37,8 @@ enum VPNConfigurationBuilder {
     static func build(for server: ServerConfiguration) throws -> String {
         let config: [String: Any] = [
             "log": [
-                // Только предупреждения: sing-box никогда не логирует учётные данные, а низкий
-                // уровень не даёт записывать посещённые домены.
-                "level": "warn",
+                // Журнал sing-box отключён полностью: ни адресов назначения, ни DNS-запросов.
+                "disabled": true,
             ],
             "dns": [
                 "servers": [

@@ -48,12 +48,9 @@ enum XrayConfigurationBuilder {
     /// Вместо дескриптора TUN стоит `XrayTunnelLayout.tunFdPlaceholder`: его заменяет расширение.
     static func build(for server: ServerConfiguration) throws -> String {
         let config: [String: Any] = [
-            "log": [
-                // Только предупреждения и без журнала доступа: посещённые адреса не пишутся.
-                "loglevel": "warning",
-                "access": "none",
-                "dnsLog": false,
-            ],
+            // Журнал Xray отключён полностью: ни ошибок (в них бывают адреса назначения),
+            // ни журнала доступа, ни DNS-запросов. Расширение принудительно повторяет это при запуске.
+            "log": XrayRuntimeConfiguration.disabledLog,
             "env": [XrayTunnelLayout.tunFdEnvKey: XrayTunnelLayout.tunFdPlaceholder],
             "dns": [
                 "servers": remoteDNSServers,

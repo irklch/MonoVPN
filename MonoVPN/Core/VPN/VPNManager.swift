@@ -58,7 +58,9 @@ final class VPNManager {
         do {
             manager = try await TunnelController.loadManager()
         } catch {
-            logger.error("Failed to load VPN preferences: \(error.localizedDescription, privacy: .public)")
+            // Только домен и код ошибки системы, без текста.
+            let nsError = error as NSError
+            logger.error("Failed to load VPN preferences: \(nsError.domain, privacy: .public) \(nsError.code, privacy: .public)")
         }
         isLoaded = true
         refreshStatus()
