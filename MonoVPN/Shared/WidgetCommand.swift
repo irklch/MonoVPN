@@ -241,9 +241,10 @@ enum WidgetCommandRunner {
         }
     }
 
-    /// Сохраняет текст ошибки для виджета и приложения.
+    /// Сохраняет очищенный текст ошибки для виджета и приложения (без адресов и токенов).
+    /// Удаляется после успешного подключения и при удалении подписки.
     private static func record(_ error: Error, storage: SecureStorage) {
-        try? storage.set(error.localizedDescription, for: .widgetError)
+        try? storage.set(TunnelErrorSanitizer.sanitize(error.localizedDescription), for: .widgetError)
     }
 
     /// Есть ли непустая ошибка, которую оставил туннель.

@@ -45,193 +45,6 @@
         }
       }
     },
-    "diagnostics.refresh.appBug": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ответ не изменился, а статусы изменились — ошибка в приложении"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.counts %lld %lld %lld %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Всего: %1$lld · поддерживается: %2$lld · не поддерживается: %3$lld · с ошибками: %4$lld"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.diff %lld %lld %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Добавлено: %1$lld · удалено: %2$lld · изменено: %3$lld"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.duplicateNames %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Повторяющихся имён серверов: %lld (при перестановке строк их статус по имени может казаться изменившимся)"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.hash %@ %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Хеш ответа: %1$@ (%2$lld байт)"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.nondeterministic %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Недетерминированный разбор ссылок: %lld"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.parameters %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Изменились параметры: %@"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.protocols %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Протоколы: %@"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.reasons %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Причины: %@"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.response.changed": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ответ провайдера изменился"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.response.first": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Первая загрузка этого источника"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.response.identical": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ответ провайдера не изменился"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.response.reordered": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ответ провайдера изменился только порядком строк"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.security %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Безопасность: %@"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.statusChange %@ %@ %@ %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@: %2$@ → %3$@ (изменились: %4$@)"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.supported": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "поддерживается"
-          }
-        }
-      }
-    },
-    "diagnostics.refresh.transports %@": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Транспорты: %@"
-          }
-        }
-      }
-    },
     "diagnostics.section.ignored %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -239,17 +52,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Частично применены: %lld"
-          }
-        }
-      }
-    },
-    "diagnostics.section.refreshes %lld": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обновления подписки: %lld"
           }
         }
       }
@@ -283,17 +85,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не поддерживаются ядром: %lld"
-          }
-        }
-      }
-    },
-    "diagnostics.section.xrayLog": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Журнал ошибок Xray (новые сверху)"
           }
         }
       }
@@ -360,28 +151,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Последняя остановка: %@"
-          }
-        }
-      }
-    },
-    "diagnostics.verboseLog": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Подробный журнал Xray"
-          }
-        }
-      }
-    },
-    "diagnostics.verboseLog.caption": {
-      "extractionState": "manual",
-      "localizations": {
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Действует со следующего подключения. В журнал попадут ошибки каждого соединения и адреса сайтов — выключите после проверки."
           }
         }
       }
@@ -942,7 +711,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mono VPN — это VPN-клиент. У приложения нет собственных серверов: оно подключается к серверу из вашей подписки."
+            "value": "Mono VPN — это VPN-клиент. Разработчик не собирает данные пользователей: у приложения нет собственных серверов, учётных записей и аналитики, и ничего не отправляется разработчику."
           }
         }
       }
@@ -953,7 +722,18 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Приложение не использует аналитику, не собирает статистику и не хранит историю посещённых сайтов."
+            "value": "Приложение не использует аналитику, рекламу и отслеживание пользователей. История посещений и содержимое сетевого трафика не сохраняются."
+          }
+        }
+      }
+    },
+    "privacy.item.provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разработчик не контролирует, какие данные хранит ваш VPN-провайдер. Условия хранения данных уточните в его политике конфиденциальности."
           }
         }
       }
@@ -964,7 +744,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ссылка подписки и параметры серверов хранятся только на этом устройстве, в Связке ключей."
+            "value": "Ссылка подписки и конфигурации подключения хранятся только локально на этом устройстве и удаляются вместе с подпиской."
           }
         }
       }
@@ -975,7 +755,7 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "После подключения весь интернет-трафик устройства передаётся через выбранный сервер и обрабатывается вашим VPN-провайдером. DNS-запросы шифруются и через этот же сервер отправляются в Cloudflare DNS (1.1.1.1)."
+            "value": "После подключения сетевой трафик устройства передаётся через сервер выбранного вами VPN-провайдера. DNS-запросы обрабатываются в соответствии с используемой конфигурацией подключения."
           }
         }
       }

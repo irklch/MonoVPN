@@ -17,7 +17,7 @@ import Foundation
 ///   Xray не запустится. `geoip:private` заменяется списком частных сетей. Правило или
 ///   DNS-сервер, у которого после этого не осталось условий, удаляется целиком (иначе оно
 ///   совпало бы со всем трафиком);
-/// - журнал — наш (`warning`, без журнала доступа); путь к файлу задаёт расширение.
+/// - журнал Xray отключён полностью (`XrayRuntimeConfiguration.disabledLog`), пути журналов панели не сохраняются.
 enum XrayPanelConfiguration {
     /// Протоколы outbound, которые считаются серверами (а не служебными `freedom`, `dns`, ...).
     static let serverProtocols: Set<String> = [
@@ -74,7 +74,7 @@ enum XrayPanelConfiguration {
         }
         root["inbounds"] = [tun]
 
-        root["log"] = ["loglevel": "warning", "access": "none", "dnsLog": false]
+        root["log"] = XrayRuntimeConfiguration.disabledLog
         var env = root["env"] as? [String: Any] ?? [:]
         env[XrayTunnelLayout.tunFdEnvKey] = XrayTunnelLayout.tunFdPlaceholder
         root["env"] = env

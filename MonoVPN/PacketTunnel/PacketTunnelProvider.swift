@@ -35,13 +35,14 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     /// Запускает ядро; при ошибке сохраняет её текст для приложения и виджета, останавливает ядро и пробрасывает ошибку системе.
     override func startTunnel(options _: [String: NSObject]?) async throws {
+        TunnelLocalData.removeLegacyLogs()
         try? storage.remove(.lastTunnelError)
         do {
             try startCore()
             Self.logger.info("Tunnel started")
             reloadWidget()
         } catch {
-            let message = (error as NSError).localizedDescription
+            let message = TunnelErrorSanitizer.sanitize((error as NSError).localizedDescription)
             try? storage.set(message, for: .lastTunnelError)
             Self.logger.error("Tunnel start failed")
             stopCore()

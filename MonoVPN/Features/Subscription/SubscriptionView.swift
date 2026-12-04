@@ -80,7 +80,7 @@ struct SubscriptionView: View {
 
                 if let subscription = model.subscription {
                     let count = ImportDiagnostics.entries(for: subscription).count
-                    if count > 0 || !(model.appState.refreshReports ?? []).isEmpty || hasTunnelDiagnostics {
+                    if count > 0 || hasTunnelDiagnostics {
                         Button {
                             isDiagnosticsPresented = true
                         } label: {
@@ -105,7 +105,7 @@ struct SubscriptionView: View {
         .presentationCornerRadius(28)
         .sheet(isPresented: $isDiagnosticsPresented) {
             if let subscription = model.subscription {
-                ImportDiagnosticsView(subscription: subscription, reports: model.appState.refreshReports ?? [])
+                ImportDiagnosticsView(subscription: subscription)
             }
         }
         .confirmationDialog(
