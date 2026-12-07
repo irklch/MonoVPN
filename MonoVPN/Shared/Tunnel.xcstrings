@@ -4,6 +4,12 @@
     "error.vpn.accessDenied": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to the VPN configuration. Open Mono VPN."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -15,6 +21,12 @@
     "error.vpn.busy": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for the current VPN operation to finish."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -26,6 +38,12 @@
     "error.vpn.configuration %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the VPN configuration: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -37,6 +55,12 @@
     "error.vpn.permissionDenied": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission to add a VPN configuration was denied. Allow it to connect."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -48,6 +72,12 @@
     "error.vpn.start %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start the VPN: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -59,6 +89,12 @@
     "error.vpn.timeout": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The VPN didn’t respond in time"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -70,6 +106,12 @@
     "error.vpn.tunnel %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection interrupted: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -81,6 +123,12 @@
     "tunnel.error.core %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VPN core error: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -92,10 +140,237 @@
     "tunnel.error.missingConfiguration": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VPN configuration not found. Open Mono VPN and connect again."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
             "value": "Конфигурация VPN не найдена. Откройте Mono VPN и подключитесь заново."
+          }
+        }
+      }
+    },
+    "tunnel.event.coreStarted %@ %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ started in %2$@ s on %3$@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ запущен за %2$@ с на %3$@"
+          }
+        }
+      }
+    },
+    "tunnel.event.coreStopFailed %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Core stop error: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка остановки ядра: %@"
+          }
+        }
+      }
+    },
+    "tunnel.event.hostNotResolved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server name not resolved in advance"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя сервера не разрешено заранее"
+          }
+        }
+      }
+    },
+    "tunnel.event.hostsResolved %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server names resolved in advance: %1$lld of %2$lld"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имена серверов разрешены заранее: %1$lld из %2$lld"
+          }
+        }
+      }
+    },
+    "tunnel.event.megabytes %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ MB"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ МБ"
+          }
+        }
+      }
+    },
+    "tunnel.event.memoryPressure %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory pressure: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нехватка памяти: %@"
+          }
+        }
+      }
+    },
+    "tunnel.event.memorySample %@ %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@; memory %2$@ MB, %3$@ MB left"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@; память %2$@ МБ, осталось %3$@ МБ"
+          }
+        }
+      }
+    },
+    "tunnel.event.network %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сеть: %@"
+          }
+        }
+      }
+    },
+    "tunnel.event.previousSessionEnded %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The previous session ended without stopping the tunnel (peak memory %@)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предыдущая сессия завершилась без остановки туннеля (пик памяти %@)"
+          }
+        }
+      }
+    },
+    "tunnel.event.startFailed %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start error: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка запуска: %@"
+          }
+        }
+      }
+    },
+    "tunnel.event.started %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunnel started in %@ s"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Туннель запущен за %@ с"
+          }
+        }
+      }
+    },
+    "tunnel.event.starting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starting tunnel"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запуск туннеля"
+          }
+        }
+      }
+    },
+    "tunnel.event.stopping %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановка: %@"
           }
         }
       }

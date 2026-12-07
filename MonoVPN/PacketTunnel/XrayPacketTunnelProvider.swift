@@ -48,14 +48,17 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         diagnostics.update { state in
             if state.endedWithoutStop {
                 // stopTunnel не вызывался: расширение было завершено (например, по лимиту памяти).
-                state.record("Предыдущая сессия завершилась без остановки туннеля (пик памяти \(state.peakFootprintMB.map { "\($0) МБ" } ?? "—"))")
+                let peak = state.peakFootprintMB.map {
+                    String(localized: "tunnel.event.megabytes \(String($0))", table: "Tunnel")
+                } ?? "—"
+                state.record(String(localized: "tunnel.event.previousSessionEnded \(peak)", table: "Tunnel"))
             }
             state.startedAt = startedAt
             state.lastStartError = nil
             state.startDuration = nil
             state.coreStartDuration = nil
             state.peakFootprintMB = nil
-            state.record("Запуск туннеля")
+            state.record(String(localized: "tunnel.event.starting", table: "Tunnel"))
         }
 
         do {
@@ -63,7 +66,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             let duration = Date().timeIntervalSince(startedAt)
             diagnostics.update { state in
                 state.startDuration = (duration * 1000).rounded() / 1000
-                state.record("Туннель запущен за \(String(format: "%.2f", duration)) с")
+                state.record(String(localized: "tunnel.event.started \(String(format: "%.2f", duration))", table: "Tunnel"))
             }
             memoryMonitor.start()
             startPathMonitor()
@@ -74,7 +77,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             try? storage.set(message, for: .lastTunnelError)
             diagnostics.update { state in
                 state.lastStartError = message
-                state.record("Ошибка запуска: \(message)")
+                state.record(String(localized: "tunnel.event.startFailed \(message)", table: "Tunnel"))
             }
             // В системный журнал — только факт ошибки; очищенный текст остаётся в локальной диагностике.
             Self.logger.error("Tunnel start failed")
@@ -96,7 +99,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         diagnostics.update { state in
             state.stoppedAt = .now
             state.stopReason = name
-            state.record("Остановка: \(name)")
+            state.record(String(localized: "tunnel.event.stopping \(name)", table: "Tunnel"))
         }
         reloadWidget()
     }
@@ -126,8 +129,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         if resolved.count < hosts.count {
             // Неразрешённые имена Xray разрешит сам при подключении.
             let message = hosts.count == 1
-                ? "Имя сервера не разрешено заранее"
-                : "Имена серверов разрешены заранее: \(resolved.count) из \(hosts.count)"
+                ? String(localized: "tunnel.event.hostNotResolved", table: "Tunnel")
+                : String(localized: "tunnel.event.hostsResolved \(resolved.count) \(hosts.count)", table: "Tunnel")
             diagnostics.update { $0.record(message) }
         }
 
@@ -154,7 +157,10 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         diagnostics.update { state in
             state.core = version
             state.coreStartDuration = (coreDuration * 1000).rounded() / 1000
-            state.record("\(version) запущен за \(String(format: "%.3f", coreDuration)) с на \(tun.interfaceName)")
+            state.record(String(
+                localized: "tunnel.event.coreStarted \(version) \(String(format: "%.3f", coreDuration)) \(tun.interfaceName)",
+                table: "Tunnel"
+            ))
         }
     }
 
@@ -165,7 +171,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             try XrayCore.stop()
         } catch {
             let message = TunnelErrorSanitizer.sanitize(error.localizedDescription)
-            diagnostics.update { $0.record("Ошибка остановки ядра: \(message)") }
+            diagnostics.update { $0.record(String(localized: "tunnel.event.coreStopFailed \(message)", table: "Tunnel")) }
         }
         isCoreRunning = false
     }
@@ -208,7 +214,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                 .map { "\($0)" } ?? "other"
             let description = "\(path.status) \(kind)"
             guard let previous = last.swap(description), previous != description else { return }
-            store.update { $0.record("Сеть: \(description)") }
+            store.update { $0.record(String(localized: "tunnel.event.network \(description)", table: "Tunnel")) }
         }
         monitor.start(queue: DispatchQueue(label: "com.irklch.monovpn.path", qos: .utility))
         pathMonitor = monitor
