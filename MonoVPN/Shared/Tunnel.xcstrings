@@ -4,6 +4,12 @@
     "error.vpn.accessDenied": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No access to the VPN configuration. Open Mono VPN."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -15,6 +21,12 @@
     "error.vpn.busy": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for the current VPN operation to finish."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -26,6 +38,12 @@
     "error.vpn.configuration %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save the VPN configuration: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -37,6 +55,12 @@
     "error.vpn.permissionDenied": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission to add a VPN configuration was denied. Allow it to connect."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -48,6 +72,12 @@
     "error.vpn.start %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t start the VPN: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -59,6 +89,12 @@
     "error.vpn.timeout": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The VPN didn’t respond in time"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -70,6 +106,12 @@
     "error.vpn.tunnel %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection interrupted: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -81,6 +123,12 @@
     "tunnel.error.ambiguousKeys": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server configuration sets the same parameter several times with different spellings. It’s unclear which value Xray would use, so this server is unavailable."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -92,6 +140,12 @@
     "tunnel.error.core %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VPN core error: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -103,6 +157,12 @@
     "tunnel.error.luaScript": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server configuration contains a Lua script. Mono VPN doesn’t run scripts from subscriptions, so this server is unavailable."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -114,6 +174,12 @@
     "tunnel.error.missingConfiguration": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VPN configuration not found. Open Mono VPN and connect again."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",

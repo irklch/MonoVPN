@@ -4,6 +4,12 @@
     "app.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mono VPN"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -15,6 +21,12 @@
     "common.cancel": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -26,6 +38,12 @@
     "diagnostics.ignored %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parameters not applied: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -37,6 +55,12 @@
     "diagnostics.open %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Diagnostics: %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -48,6 +72,12 @@
     "diagnostics.section.ignored %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partially applied: %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -59,6 +89,12 @@
     "diagnostics.section.skipped %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not recognized: %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -70,6 +106,12 @@
     "diagnostics.section.unsupported %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not supported by the core: %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -81,6 +123,12 @@
     "diagnostics.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Diagnostics"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -92,6 +140,12 @@
     "error.input.empty": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste a subscription link"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -103,6 +157,12 @@
     "error.input.insecure": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An HTTPS link is required: a subscription over HTTP can be intercepted"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -114,6 +174,12 @@
     "error.input.invalid": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This doesn’t look like a subscription link"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -125,6 +191,12 @@
     "error.link.flowRequiresTLS": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "xtls-rprx-vision requires TLS or REALITY and TCP transport"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -136,6 +208,12 @@
     "error.link.invalidPort": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link contains an invalid port"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -147,6 +225,12 @@
     "error.link.invalidRealityPublicKey": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid REALITY public key (pbk)"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -158,6 +242,12 @@
     "error.link.invalidRealityShortID": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid REALITY short ID (sid)"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -169,6 +259,12 @@
     "error.link.invalidUUID": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link contains an invalid UUID"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -180,6 +276,12 @@
     "error.link.malformed": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link is damaged or has an invalid format"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -191,6 +293,12 @@
     "error.link.missingHost": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link doesn’t specify a server address"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -202,6 +310,12 @@
     "error.link.missingPassword": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link doesn’t specify a password"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -213,6 +327,12 @@
     "error.link.unsupportedEncryption %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VLESS encryption “%@” isn’t supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -224,6 +344,12 @@
     "error.link.unsupportedFlow %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flow “%@” isn’t supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -235,6 +361,12 @@
     "error.link.unsupportedGRPCAuthority %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gRPC authority “%@” differs from SNI — the core can’t set them separately"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -246,6 +378,12 @@
     "error.link.unsupportedHeaderType %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Header obfuscation “%@” isn’t supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -257,6 +395,12 @@
     "error.link.unsupportedScheme %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocol “%@” isn’t supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -268,6 +412,12 @@
     "error.link.unsupportedSecurity %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security mode “%@” isn’t supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -279,6 +429,12 @@
     "error.link.unsupportedShadowsocksMethod %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shadowsocks cipher “%@” isn’t supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -290,6 +446,12 @@
     "error.link.unsupportedShadowsocksPlugin %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shadowsocks plugin “%@” isn’t supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -301,6 +463,12 @@
     "error.link.unsupportedTransport %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transport “%@” isn’t supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -312,6 +480,12 @@
     "error.network.generic %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network error (%lld)"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -323,6 +497,12 @@
     "error.network.host": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t reach the subscription server"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -334,6 +514,12 @@
     "error.network.offline": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No internet connection"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -345,6 +531,12 @@
     "error.network.status %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription server returned error %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -356,6 +548,12 @@
     "error.network.timeout": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription server didn’t respond in time"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -367,6 +565,12 @@
     "error.network.tls": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t establish a secure connection to the subscription server"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -378,6 +582,12 @@
     "error.network.tooLarge": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription server’s response is too large"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -389,6 +599,12 @@
     "error.panelConfiguration.missing": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server configuration not found. Update the subscription"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -400,6 +616,12 @@
     "error.storage %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t save data: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -411,6 +633,12 @@
     "error.subscription.empty": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription is empty"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -422,6 +650,12 @@
     "error.subscription.jsonConfig": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Xray config couldn’t be prepared for launch"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -433,6 +667,12 @@
     "error.subscription.noSupportedServers %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription has no supported servers. %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -444,6 +684,12 @@
     "error.subscription.unsupportedFormat %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported subscription format (%@). Use a list of links, plain or Base64-encoded."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -455,6 +701,12 @@
     "error.switch.notStopped": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current connection didn’t stop — changes weren’t applied."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -466,6 +718,12 @@
     "format.unknown": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unknown"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -477,6 +735,12 @@
     "home.addSubscription": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Subscription"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -488,6 +752,12 @@
     "home.button.connect": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect VPN"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -499,6 +769,12 @@
     "home.button.disconnect": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect VPN"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -510,6 +786,12 @@
     "home.caption.connecting": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting…"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -521,6 +803,12 @@
     "home.caption.disconnecting": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnecting…"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -532,6 +820,12 @@
     "home.caption.noSubscription": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a subscription to connect"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -543,6 +837,12 @@
     "home.caption.tapToConnect": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to connect"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -554,6 +854,12 @@
     "home.caption.tapToDisconnect": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to disconnect"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -565,6 +871,12 @@
     "home.duration.accessibility": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection duration"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -576,6 +888,12 @@
     "home.subscription.accessibility": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -587,6 +905,12 @@
     "home.traffic.download.accessibility": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -598,6 +922,12 @@
     "home.traffic.noResponse": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data is being sent, but nothing comes back: the server isn’t passing traffic"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -609,6 +939,12 @@
     "home.traffic.rate %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@/s"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -620,6 +956,12 @@
     "home.traffic.upload.accessibility": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -631,6 +973,12 @@
     "legal.licenses": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenses"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -642,6 +990,12 @@
     "legal.privacyPolicy": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -653,6 +1007,12 @@
     "licenses.archive": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source code of this version (archive)"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -664,6 +1024,12 @@
     "licenses.hideText": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide License Text"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -675,6 +1041,12 @@
     "licenses.intro": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mono VPN uses open-source software: Xray-core and its dependencies. The components are unmodified. Below are their licenses, copyright notices, and links to the source code of the versions used."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -686,6 +1058,12 @@
     "licenses.mirror": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy of the source code in the Mono VPN repository"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -697,6 +1075,12 @@
     "licenses.showText": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show License Text"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -708,6 +1092,12 @@
     "licenses.source": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source Code"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -719,6 +1109,12 @@
     "licenses.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenses"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -730,6 +1126,12 @@
     "licenses.unavailable": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t load the list of licenses."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -741,6 +1143,12 @@
     "privacy.accept": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got It, Connect"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -752,6 +1160,12 @@
     "privacy.item.client": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mono VPN is a VPN client. The app has no servers of its own: it connects to a server from your subscription."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -763,6 +1177,12 @@
     "privacy.item.noTracking": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The app doesn’t use analytics, doesn’t collect statistics, and doesn’t store the history of visited websites."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -774,6 +1194,12 @@
     "privacy.item.provider": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The developer doesn’t control what data your VPN provider keeps. Check the provider’s privacy policy for its data retention terms."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -785,6 +1211,12 @@
     "privacy.item.storage": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription link and server settings are stored only on this device — in the Keychain and in a protected app file. They aren’t synced via iCloud or transferred to other devices."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -796,6 +1228,12 @@
     "privacy.item.traffic": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once connected, your device’s traffic goes through the selected server and is handled by your VPN provider; the developer of Mono VPN doesn’t receive it. The local network works directly, without the VPN. A ready-made provider configuration may route some traffic directly and use its own DNS servers. Otherwise, DNS queries go through the same server to Cloudflare DNS (1.1.1.1) and Google DNS (8.8.8.8) over DNS-over-HTTPS, or, if that’s unavailable, as a regular query to Google DNS."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -807,6 +1245,12 @@
     "privacy.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before You Connect"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -818,6 +1262,24 @@
     "server.summary.balancer %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Auto-select from %lld server"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Auto-select from %lld servers"
+                }
+              }
+            }
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -829,6 +1291,12 @@
     "server.unnamed %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -840,6 +1308,12 @@
     "servers.empty.message": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a subscription and its servers will appear here."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -851,6 +1325,12 @@
     "servers.empty.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Servers"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -862,6 +1342,12 @@
     "servers.refresh": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Subscription"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -873,6 +1359,12 @@
     "servers.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -884,6 +1376,12 @@
     "servers.unsupported %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · Not Supported"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -895,6 +1393,12 @@
     "status.connected": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -906,6 +1410,12 @@
     "status.connecting": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -917,6 +1427,12 @@
     "status.disconnected": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnected"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -928,6 +1444,12 @@
     "status.disconnecting": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnecting"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -939,6 +1461,12 @@
     "status.notConfigured": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Configured"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -950,6 +1478,12 @@
     "status.reasserting": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnecting"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -961,6 +1495,12 @@
     "subscription.delete": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Subscription"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -972,6 +1512,12 @@
     "subscription.delete.confirm": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -983,6 +1529,12 @@
     "subscription.delete.message": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The VPN will be disconnected, and the link and all servers will be removed from this device."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -994,6 +1546,12 @@
     "subscription.delete.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Subscription?"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1005,6 +1563,12 @@
     "subscription.input.hint": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An HTTPS subscription (a list of links, plain or Base64-encoded) or a single vless://, vmess://, trojan://, or ss:// link."
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1016,6 +1580,12 @@
     "subscription.input.label.new": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription Link"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1027,6 +1597,12 @@
     "subscription.input.label.replace": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace Subscription"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1038,6 +1614,12 @@
     "subscription.input.placeholder": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://… or vless://…"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1049,6 +1631,12 @@
     "subscription.paste": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste from Clipboard"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1060,6 +1648,12 @@
     "subscription.refresh": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1071,6 +1665,12 @@
     "subscription.save": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1082,6 +1682,12 @@
     "subscription.servers.count %lld": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers: %lld"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1093,6 +1699,12 @@
     "subscription.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1104,6 +1716,12 @@
     "subscription.updated %@": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated: %@"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1115,6 +1733,12 @@
     "widget.intent.connect": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",
@@ -1126,6 +1750,12 @@
     "widget.intent.title": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect or Disconnect Mono VPN"
+          }
+        },
         "ru": {
           "stringUnit": {
             "state": "translated",

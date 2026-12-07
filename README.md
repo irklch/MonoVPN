@@ -417,7 +417,9 @@ MonoVPN/Scripts/check-privacy-manifests.sh <archive>.xcarchive Frameworks/LibXra
   установленные TCP-соединения вне туннеля, часть служб Apple может обходить VPN.
 - Одна подписка; автоматического обновления по расписанию нет.
 - Память Packet Tunnel ограничена iOS (~50 МБ); libXray на iOS сам ограничивает память Go.
-- Только русская локализация; структура String Catalog готова для других языков.
+- Локализации: русская и английская (`Resources/Localizable.xcstrings`, `Widget/Localizable.xcstrings`,
+  `Shared/Tunnel.xcstrings`). Язык выбирается по настройкам iOS; для остальных языков
+  используется английский (`CFBundleDevelopmentRegion = en` в Info.plist всех таргетов).
 - Тексты ошибок ядра — на английском, они приходят из Xray.
 - Записи Keychain, оставшиеся от версии без идентификатора установки, после её удаления и
   установки новой версии не очищаются: такую переустановку нельзя отличить от обновления.
