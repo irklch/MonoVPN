@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Privacy manifest расширения Packet Tunnel.
+  Данные не собираются, отслеживания нет.
+  Required Reason API используются статически слинкованной LibXray (Xray-core, среда выполнения Go):
+  - stat / fstat / lstat / fstatat: метаданные файлов в контейнере расширения и App Group (C617.1);
+  - mach_absolute_time: монотонные часы Go для таймеров и измерения интервалов (35F9.1).
+  Собственный код расширения Required Reason API не использует.
+-->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>

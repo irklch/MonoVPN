@@ -214,6 +214,19 @@ struct XrayConfigurationTests {
         #expect(TunnelErrorSanitizer.sanitize(String(repeating: "a ", count: 400)).count <= TunnelErrorSanitizer.maxLength + 1)
     }
 
+    /// Тексты ошибок туннеля и виджета не содержат доменов, адресов, URL и ключей,
+    /// но сохраняют пути модулей Xray и имена файлов, по которым видна причина.
+    @Test func errorSanitizerMasksHostnames() {
+        let raw = "transport/internet/reality: dial tcp edge.example.com:443 via 203.0.113.10: x509: certificate is valid for a.example.org, not b.example.net; failed to open geosite.dat"
+        let clean = TunnelErrorSanitizer.sanitize(raw)
+        for secret in ["edge.example.com", "a.example.org", "b.example.net", "203.0.113.10", "example"] {
+            #expect(!clean.contains(secret), "leaked: \(secret)")
+        }
+        #expect(clean.contains("transport/internet/reality"))
+        #expect(clean.contains("geosite.dat"))
+        #expect(clean.contains("x509"))
+    }
+
     /// Разбор ссылок в сборке с Xray: XHTTP, независимый authority, Vision на не-TCP отбрасывается.
     @Test(.enabled(if: VPNCore.current == .xray)) func parsingWithXrayCore() throws {
         let xhttp = try ProxyLinkParser.parse(
