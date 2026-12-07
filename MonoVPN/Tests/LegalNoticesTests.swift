@@ -53,6 +53,7 @@ struct LegalNoticesTests {
 
     @Test func privacyPolicyURL() {
         #expect(LegalLinks.privacyPolicy.scheme == "https")
-        #expect(LegalLinks.privacyPolicy.path.hasSuffix("/privacy/"))
+        // URL.path отбрасывает завершающий слэш, поэтому берём path(percentEncoded:).
+        #expect(LegalLinks.privacyPolicy.path(percentEncoded: false).hasSuffix("/privacy/"))
     }
 }
