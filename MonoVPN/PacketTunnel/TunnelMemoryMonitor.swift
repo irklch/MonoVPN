@@ -68,7 +68,7 @@ final class TunnelMemoryMonitor: @unchecked Sendable {
                 guard let self, let event = pressure?.data else { return }
                 let level = event.contains(.critical) ? "critical" : "warning"
                 Self.logger.warning("Memory pressure: \(level, privacy: .public)")
-                self.sample(force: true, event: "Нехватка памяти: \(level)")
+                self.sample(force: true, event: String(localized: "tunnel.event.memoryPressure \(level)", table: "Tunnel"))
             }
             pressure.resume()
             pressureSource = pressure
@@ -110,7 +110,9 @@ final class TunnelMemoryMonitor: @unchecked Sendable {
             diagnostics.availableMB = megabytes(available)
             diagnostics.memorySampledAt = now
             if let event {
-                diagnostics.record("\(event); память \(megabytes(footprint)) МБ, осталось \(megabytes(available)) МБ")
+                let used = String(megabytes(footprint))
+                let left = String(megabytes(available))
+                diagnostics.record(String(localized: "tunnel.event.memorySample \(event) \(used) \(left)", table: "Tunnel"))
             }
         }
         Self.logger.info("""

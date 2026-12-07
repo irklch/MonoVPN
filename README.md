@@ -317,7 +317,7 @@ Small-виджет на Home Screen: кнопка питания по центр
 
 ```
 MonoVPN/Widget/ConnectionWidget.swift    WidgetBundle, ConnectionWidget, ConnectionProvider, ToggleVPNIntent, ConnectionWidgetView
-MonoVPN/Widget/Localizable.xcstrings     строки виджета (ru)
+MonoVPN/Widget/Localizable.xcstrings     строки виджета (ru, en)
 MonoVPN/Shared/TunnelController.swift    общие операции NetworkExtension (app + виджет): load / install / start / stop / waitForStatus
 MonoVPN/Shared/WidgetCommand.swift       TunnelCommand (connect / disconnect), WidgetVPNState, WidgetCommandRunner
 ```
@@ -441,7 +441,7 @@ Target уже есть в проекте и встраивается в прил
 - Одна подписка; автоматического обновления по расписанию нет (только вручную).
 - Энергосбережение Libbox при выключенном экране (`pause`/`recordScreenState`) не подключено — туннель всегда активен.
 - Виджет не проверен на устройстве: управление VPN из процесса Widget Extension, время отклика, работа при закрытом приложении. Отображение иконки на SpringBoard визуально не проверялось (проверено наличие в сборке).
-- Английская локализация не добавлена: структура готова (String Catalog, `knownRegions` включает `en`), достаточно добавить переводы в `Resources/Localizable.xcstrings`, `Widget/Localizable.xcstrings` и `Shared/Tunnel.xcstrings`.
+- Локализации: русская и английская (`Resources/Localizable.xcstrings`, `Widget/Localizable.xcstrings`, `Shared/Tunnel.xcstrings`). Язык выбирается по настройкам iOS; для остальных языков используется английский (`CFBundleDevelopmentRegion = en` в Info.plist всех таргетов). События диагностики туннеля записываются на языке системы в момент события.
 - Ошибка старта туннеля передаётся в приложение через общий Keychain; текст ошибок ядра — на английском.
 
 ---
