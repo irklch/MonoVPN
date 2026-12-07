@@ -8,13 +8,15 @@ import SwiftUI
 @main
 struct MonoVPNApp: App {
     /// Модель главного экрана; живёт всё время работы приложения.
-    @State private var model = HomeViewModel()
+    @State private var model: HomeViewModel
     /// Текущая фаза сцены — нужна, чтобы заметить возврат из фона.
     @Environment(\.scenePhase) private var scenePhase
 
-    /// Перед первым показом интерфейса удаляет данные диагностики прежних версий.
+    /// До того как модель прочитает состояние, очищает данные после переустановки
+    /// и данные диагностики прежних версий (`AppDataMaintenance`).
     init() {
-        LegacyDiagnosticsCleanup.runIfNeeded()
+        AppDataMaintenance.prepareOnLaunch()
+        _model = State(initialValue: HomeViewModel())
     }
 
     /// Единственная сцена приложения: окно с главным экраном.
