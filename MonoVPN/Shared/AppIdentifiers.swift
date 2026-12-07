@@ -54,4 +54,12 @@ enum SecureStorageKey: String, CaseIterable {
     case lastTunnelError = "last-tunnel-error.v1"
     /// Последняя ошибка команды виджета (виджет → виджет/приложение); сбрасывается после успешного подключения.
     case widgetError = "widget-error.v1"
+    /// Идентификатор установки приложения (только приложение): по нему отличается переустановка
+    /// от обновления. Не данные пользователя, при удалении подписки не удаляется.
+    case installationID = "installation-id.v1"
+
+    /// Элементы с данными пользователя: удаляются вместе с подпиской и после переустановки.
+    static var userDataKeys: [SecureStorageKey] {
+        allCases.filter { $0 != .installationID }
+    }
 }

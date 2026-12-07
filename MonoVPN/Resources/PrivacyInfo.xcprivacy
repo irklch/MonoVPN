@@ -4,7 +4,7 @@
   Privacy manifest приложения Mono VPN.
   Данные не собираются, отслеживания нет.
   Required Reason API:
-  - UserDefaults.standard: флаг «уведомление о конфиденциальности принято» и метка установки (CA92.1);
+  - UserDefaults.standard: флаг «уведомление о конфиденциальности принято» и идентификатор установки (CA92.1);
   - UserDefaults(suiteName: App Group): удаление флага подробного журнала прежних версий (1C8F.1).
 -->
 <plist version="1.0">
