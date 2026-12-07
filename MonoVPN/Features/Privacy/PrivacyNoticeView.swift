@@ -7,7 +7,7 @@ struct PrivacyNoticeView: View {
     /// Закрывает окно по кнопке «Отмена».
     @Environment(\.dismiss) private var dismiss
 
-    /// Заголовок, четыре пункта о том, как приложение обращается с данными, ссылка на политику
+    /// Заголовок, пять пунктов о том, как приложение обращается с данными, ссылка на политику
     /// конфиденциальности и кнопки принять / отмена.
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -23,6 +23,7 @@ struct PrivacyNoticeView: View {
                     item("arrow.triangle.branch", "privacy.item.traffic")
                     item("eye.slash", "privacy.item.noTracking")
                     item("key", "privacy.item.storage")
+                    item("server.rack", "privacy.item.provider")
                     Link(destination: LegalLinks.privacyPolicy) {
                         Text("legal.privacyPolicy")
                             .font(.footnote)

@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Privacy manifest приложения Mono VPN.
+  Данные не собираются, отслеживания нет.
+  Required Reason API:
+  - UserDefaults.standard: флаг «уведомление о конфиденциальности принято» и отметка об очистке данных прежних версий (CA92.1);
+  - UserDefaults(suiteName: App Group): удаление флага подробного журнала прежних версий (1C8F.1).
+-->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>

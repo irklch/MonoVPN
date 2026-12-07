@@ -771,6 +771,17 @@
         }
       }
     },
+    "privacy.item.provider": {
+      "extractionState": "manual",
+      "localizations": {
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разработчик не контролирует, какие данные хранит ваш VPN-провайдер. Условия хранения данных уточните в его политике конфиденциальности."
+          }
+        }
+      }
+    },
     "privacy.item.storage": {
       "extractionState": "manual",
       "localizations": {

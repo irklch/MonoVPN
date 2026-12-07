@@ -164,12 +164,16 @@ enum XrayRuntimeConfiguration {
     }
 }
 
-/// Убирает из текста ошибки ядра то, что может оказаться секретом или приватным адресом:
-/// UUID, длинные токены (ключи, пароли в Base64), URL, IP-адреса. Текст показывается
-/// пользователю в приложении и виджете (через общий Keychain) и больше никуда не попадает.
+/// Убирает из текста ошибки ядра то, что может оказаться секретом или указывать на посещённые
+/// адреса: URL, UUID, IP-адреса, доменные имена, длинные токены (ключи, пароли в Base64).
+/// Текст показывается пользователю в приложении и виджете (через общий Keychain) и больше
+/// никуда не попадает.
 enum TunnelErrorSanitizer {
     /// Максимальная длина сохраняемого текста.
     static let maxLength = 300
+    /// Расширения файлов: `geosite.dat` или `config.json` — не доменные имена, их оставляем,
+    /// по ним видна причина ошибки.
+    private static let fileExtensions: Set<String> = ["dat", "json", "log", "txt", "db", "go", "plist"]
 
     /// Очищенный и укороченный текст.
     static func sanitize(_ message: String) -> String {
@@ -183,15 +187,45 @@ enum TunnelErrorSanitizer {
             #"\b(?:[0-9A-Fa-f]{1,4}:){2,7}[0-9A-Fa-f]{0,4}\b"#,
             // IPv4.
             #"\b\d{1,3}(?:\.\d{1,3}){3}\b"#,
-            // Длинные токены: ключи REALITY, пароли, Base64.
-            #"[A-Za-z0-9+/_=-]{20,}"#,
         ]
         for pattern in patterns {
             text = text.replacingOccurrences(of: pattern, with: "•••", options: .regularExpression)
         }
+        text = maskHostnames(in: text)
+        text = maskTokens(in: text)
         if text.count > maxLength {
             text = String(text.prefix(maxLength)) + "…"
         }
         return text
+    }
+
+    /// Заменяет длинные токены с цифрами или заглавными буквами (ключи REALITY, пароли, Base64)
+    /// на «•••». Пути модулей Xray в нижнем регистре (`transport/internet/reality`) остаются:
+    /// по ним видно, на каком этапе произошла ошибка.
+    private static func maskTokens(in text: String) -> String {
+        guard let regex = try? NSRegularExpression(pattern: #"[A-Za-z0-9+/_=-]{20,}"#) else { return text }
+        var result = text
+        for match in regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).reversed() {
+            guard let range = Range(match.range, in: result) else { continue }
+            if result[range].contains(where: { $0.isNumber || $0.isUppercase }) {
+                result.replaceSubrange(range, with: "•••")
+            }
+        }
+        return result
+    }
+
+    /// Заменяет доменные имена (`edge.example.com`, `example.com:443`) на «•••».
+    private static func maskHostnames(in text: String) -> String {
+        let pattern = #"\b(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z][A-Za-z0-9-]{1,62}\b"#
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return text }
+        var result = text
+        for match in regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).reversed() {
+            guard let range = Range(match.range, in: result) else { continue }
+            let suffix = result[range].split(separator: ".").last.map { $0.lowercased() } ?? ""
+            if !fileExtensions.contains(suffix) {
+                result.replaceSubrange(range, with: "•••")
+            }
+        }
+        return result
     }
 }
