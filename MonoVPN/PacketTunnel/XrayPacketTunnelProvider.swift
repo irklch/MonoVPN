@@ -42,6 +42,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     /// и виджета, освобождает ресурсы и пробрасывает ошибку системе.
     override func startTunnel(options _: [String: NSObject]?) async throws {
         let startedAt = Date()
+        // Сырые журналы Xray, оставшиеся от прежних версий, удаляются до запуска ядра.
+        TunnelLocalData.removeLegacyLogs()
         try? storage.remove(.lastTunnelError)
         diagnostics.update { state in
             if state.endedWithoutStop {
@@ -74,7 +76,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                 state.lastStartError = message
                 state.record("Ошибка запуска: \(message)")
             }
-            Self.logger.error("Tunnel start failed: \(message, privacy: .public)")
+            // В системный журнал — только факт ошибки; очищенный текст остаётся в локальной диагностике.
+            Self.logger.error("Tunnel start failed")
             stopCore()
             reloadWidget()
             throw TunnelError.core(message)
@@ -139,9 +142,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         let configuration = try XrayRuntimeConfiguration.prepare(
             template,
             tunFileDescriptor: tun.fd,
-            resolvedAddresses: resolved,
-            errorLogPath: XrayErrorLog.reset(),
-            logLevel: XrayErrorLog.isVerbose ? "info" : nil
+            resolvedAddresses: resolved
         )
 
         // 5. Ядро.
@@ -153,9 +154,6 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         diagnostics.update { state in
             state.core = version
             state.coreStartDuration = (coreDuration * 1000).rounded() / 1000
-            if XrayErrorLog.isVerbose {
-                state.record("Подробный журнал Xray включён")
-            }
             state.record("\(version) запущен за \(String(format: "%.3f", coreDuration)) с на \(tun.interfaceName)")
         }
     }
@@ -166,7 +164,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         do {
             try XrayCore.stop()
         } catch {
-            diagnostics.update { $0.record("Ошибка остановки ядра: \(error.localizedDescription)") }
+            let message = TunnelErrorSanitizer.sanitize(error.localizedDescription)
+            diagnostics.update { $0.record("Ошибка остановки ядра: \(message)") }
         }
         isCoreRunning = false
     }

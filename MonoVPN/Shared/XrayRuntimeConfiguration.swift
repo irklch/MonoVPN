@@ -25,37 +25,31 @@ enum XrayRuntimeConfiguration {
         return hosts
     }
 
-    /// Подставляет дескриптор TUN в `env["xray.tun.fd"]`, путь и уровень журнала и, для имён
+    /// Журнал Xray, который используется всегда: ядро ничего не пишет — ни журнал ошибок
+    /// (в нём бывают адреса назначения), ни журнал доступа, ни журнал DNS-запросов.
+    static var disabledLog: [String: Any] {
+        ["loglevel": "none", "access": "none", "dnsLog": false]
+    }
+
+    /// Подставляет дескриптор TUN в `env["xray.tun.fd"]`, отключает журнал Xray
+    /// (`disabledLog`, в том числе для конфигураций, сохранённых прежними версиями) и, для имён
     /// из `resolvedAddresses`, заранее разрешённые IP вместо имён серверов.
     ///
     /// Перед заменой адреса имя явно закрепляется там, где Xray взял бы его из адреса:
     /// SNI для TLS/REALITY, Host для WebSocket/HTTPUpgrade/XHTTP, `:authority` для gRPC без
     /// TLS. Поэтому замена на IP не меняет того, что видит сервер.
-    ///
-    /// `errorLogPath` — файл журнала ошибок (`log.error`, см. `XrayErrorLog`); `nil` — не менять.
-    /// `logLevel` — уровень журнала (`info` для подробного журнала); `nil` — не менять.
     static func prepare(
         _ json: String,
         tunFileDescriptor: Int32,
-        resolvedAddresses: [String: String],
-        errorLogPath: String? = nil,
-        logLevel: String? = nil
+        resolvedAddresses: [String: String]
     ) throws -> String {
         var root = try object(json)
         var env = root["env"] as? [String: Any] ?? [:]
         env[XrayTunnelLayout.tunFdEnvKey] = String(tunFileDescriptor)
         root["env"] = env
 
-        if errorLogPath != nil || logLevel != nil {
-            var log = root["log"] as? [String: Any] ?? [:]
-            if let errorLogPath {
-                log["error"] = errorLogPath
-            }
-            if let logLevel {
-                log["loglevel"] = logLevel
-            }
-            root["log"] = log
-        }
+        // Журнал заменяется целиком: пути `error`/`access` из конфигурации не сохраняются.
+        root["log"] = disabledLog
 
         if !resolvedAddresses.isEmpty, let outbounds = root["outbounds"] as? [[String: Any]] {
             root["outbounds"] = outbounds.map { replacingAddresses(in: $0, with: resolvedAddresses) }
@@ -177,12 +171,15 @@ enum XrayRuntimeConfiguration {
     }
 }
 
-/// Убирает из текста ошибки ядра то, что может оказаться секретом или приватным адресом:
-/// UUID, длинные токены (ключи, пароли в Base64), URL, IP-адреса. Текст показывается
-/// в приложении и сохраняется в диагностике.
+/// Убирает из текста ошибки ядра то, что может оказаться секретом или указывать на посещённые
+/// адреса: URL, UUID, IP-адреса, доменные имена, длинные токены (ключи, пароли в Base64).
+/// Текст показывается в приложении и виджете и сохраняется в локальной диагностике.
 enum TunnelErrorSanitizer {
     /// Максимальная длина сохраняемого текста.
     static let maxLength = 300
+    /// Расширения файлов: `geosite.dat` или `config.json` — не доменные имена, их оставляем,
+    /// по ним видна причина ошибки.
+    private static let fileExtensions: Set<String> = ["dat", "json", "log", "txt", "db", "go", "plist"]
 
     /// Очищенный и укороченный текст.
     static func sanitize(_ message: String) -> String {
@@ -196,15 +193,45 @@ enum TunnelErrorSanitizer {
             #"\b(?:[0-9A-Fa-f]{1,4}:){2,7}[0-9A-Fa-f]{0,4}\b"#,
             // IPv4.
             #"\b\d{1,3}(?:\.\d{1,3}){3}\b"#,
-            // Длинные токены: ключи REALITY, пароли, Base64.
-            #"[A-Za-z0-9+/_=-]{20,}"#,
         ]
         for pattern in patterns {
             text = text.replacingOccurrences(of: pattern, with: "•••", options: .regularExpression)
         }
+        text = maskHostnames(in: text)
+        text = maskTokens(in: text)
         if text.count > maxLength {
             text = String(text.prefix(maxLength)) + "…"
         }
         return text
+    }
+
+    /// Заменяет длинные токены с цифрами или заглавными буквами (ключи REALITY, пароли, Base64)
+    /// на «•••». Пути модулей Xray в нижнем регистре (`transport/internet/reality`) остаются:
+    /// по ним видно, на каком этапе произошла ошибка.
+    private static func maskTokens(in text: String) -> String {
+        guard let regex = try? NSRegularExpression(pattern: #"[A-Za-z0-9+/_=-]{20,}"#) else { return text }
+        var result = text
+        for match in regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).reversed() {
+            guard let range = Range(match.range, in: result) else { continue }
+            if result[range].contains(where: { $0.isNumber || $0.isUppercase }) {
+                result.replaceSubrange(range, with: "•••")
+            }
+        }
+        return result
+    }
+
+    /// Заменяет доменные имена (`edge.example.com`, `example.com:443`) на «•••».
+    private static func maskHostnames(in text: String) -> String {
+        let pattern = #"\b(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z][A-Za-z0-9-]{1,62}\b"#
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return text }
+        var result = text
+        for match in regex.matches(in: text, range: NSRange(text.startIndex..., in: text)).reversed() {
+            guard let range = Range(match.range, in: result) else { continue }
+            let suffix = result[range].split(separator: ".").last.map { $0.lowercased() } ?? ""
+            if !fileExtensions.contains(suffix) {
+                result.replaceSubrange(range, with: "•••")
+            }
+        }
+        return result
     }
 }

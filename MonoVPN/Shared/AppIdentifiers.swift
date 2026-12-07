@@ -45,13 +45,21 @@ enum AppIdentifiers {
 }
 
 /// Ключи элементов, хранящихся в общем Keychain.
-enum SecureStorageKey: String {
+enum SecureStorageKey: String, CaseIterable {
     /// URL подписки, разобранные серверы и выбранный сервер (JSON, только приложение).
     case appState = "app-state.v1"
-    /// Готовая к запуску конфигурация sing-box для выбранного сервера (приложение → расширение).
+    /// Готовая к запуску конфигурация ядра для выбранного сервера (приложение → расширение).
     case tunnelConfiguration = "tunnel-configuration.v1"
     /// Последняя ошибка запуска, о которой сообщило расширение (расширение → приложение).
     case lastTunnelError = "last-tunnel-error.v1"
     /// Последняя ошибка команды виджета (виджет → виджет/приложение); сбрасывается после успешного подключения.
     case widgetError = "widget-error.v1"
+    /// Идентификатор установки приложения (только приложение): по нему отличается переустановка
+    /// от обновления. Не данные пользователя, при удалении подписки не удаляется.
+    case installationID = "installation-id.v1"
+
+    /// Элементы с данными пользователя: удаляются вместе с подпиской и после переустановки.
+    static var userDataKeys: [SecureStorageKey] {
+        allCases.filter { $0 != .installationID }
+    }
 }

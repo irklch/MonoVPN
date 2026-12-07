@@ -7,7 +7,7 @@ struct PrivacyNoticeView: View {
     /// Закрывает окно по кнопке «Отмена».
     @Environment(\.dismiss) private var dismiss
 
-    /// Заголовок, четыре пункта о том, как приложение обращается с данными, и кнопки принять / отмена.
+    /// Заголовок, пять пунктов о том, как приложение обращается с данными, и кнопки принять / отмена.
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             SheetHeader(title: "privacy.title") {
@@ -19,6 +19,7 @@ struct PrivacyNoticeView: View {
                 item("arrow.triangle.branch", "privacy.item.traffic")
                 item("eye.slash", "privacy.item.noTracking")
                 item("key", "privacy.item.storage")
+                item("server.rack", "privacy.item.provider")
             }
 
             Spacer(minLength: 24)
